@@ -1,0 +1,244 @@
+# Isolated hardened Compose stack for AlloyFlow verification/staging.
+# Uses a unique project name, separate volume, separate networks, and unused loopback port
+# so the existing running demo stack (`alloyflow`) and its volume are NEVER touched.
+#
+# Secret separation:
+#   db / db-roles / db-grants / db-demo-grants : POSTGRES_ADMIN_* (NEVER passed to api/web)
+#   migrate / seed                             : AF_MIGRATOR_* (NEVER passed to api/web)
+#   api                                        : AF_RUNTIME_* (non-owner, zero DDL, append-only audit/receipt/inspection)
+#   web                                        : zero DB credentials or Django secrets
+#
+# Usage:
+#   # Hardened stack with isolated interactive demo enabled:
+#   docker compose -f docker-compose.hardened.yml up -d --build
+#   # Optional baseline synthetic employee seed (disabled by default):
+#   docker compose -f docker-compose.hardened.yml --profile seed run --rm seed
+
+name: alloyflow-hardened
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD}
+    volumes:
+      - alloyflow_hardened_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - backend_net
+    security_opt:
+      - no-new-privileges:true
+
+  db-roles:
+    image: postgres:17-alpine
+    restart: "no"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_ADMIN_USER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER}
+      POSTGRES_ADMIN_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD}
+      AF_MIGRATOR_USER: ${AF_MIGRATOR_USER:-af_migrator}
+      AF_MIGRATOR_PASSWORD: ${AF_MIGRATOR_PASSWORD:?Set AF_MIGRATOR_PASSWORD}
+      AF_RUNTIME_USER: ${AF_RUNTIME_USER:-af_runtime}
+      AF_RUNTIME_PASSWORD: ${AF_RUNTIME_PASSWORD:?Set AF_RUNTIME_PASSWORD}
+    volumes:
+      - ./infra/db/01-provision-roles.sh:/scripts/01-provision-roles.sh:ro
+    entrypoint: ["sh", "/scripts/01-provision-roles.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: alloyflow-api:hardened
+    restart: "no"
+    environment:
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.demo}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8095,http://127.0.0.1:8095}
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_USER: ${AF_MIGRATOR_USER:-af_migrator}
+      POSTGRES_PASSWORD: ${AF_MIGRATOR_PASSWORD:?Set AF_MIGRATOR_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      db-roles:
+        condition: service_completed_successfully
+    networks:
+      - backend_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  db-grants:
+    image: postgres:17-alpine
+    restart: "no"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_ADMIN_USER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER}
+      POSTGRES_ADMIN_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD}
+      AF_MIGRATOR_USER: ${AF_MIGRATOR_USER:-af_migrator}
+      AF_RUNTIME_USER: ${AF_RUNTIME_USER:-af_runtime}
+      ALLOYFLOW_DB_PROFILE: ${ALLOYFLOW_DB_PROFILE:-base}
+      ALLOYFLOW_ALLOW_DEMO_GRANTS: ${ALLOYFLOW_ALLOW_DEMO_GRANTS:-false}
+    volumes:
+      - ./infra/db/02-apply-grants.sh:/scripts/02-apply-grants.sh:ro
+    entrypoint: ["sh", "/scripts/02-apply-grants.sh"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - backend_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  db-demo-grants:
+    image: postgres:17-alpine
+    profiles: ["demo"]
+    restart: "no"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_ADMIN_USER: ${POSTGRES_ADMIN_USER:?Set POSTGRES_ADMIN_USER}
+      POSTGRES_ADMIN_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD}
+      AF_RUNTIME_USER: ${AF_RUNTIME_USER:-af_runtime}
+      ALLOYFLOW_ALLOW_DEMO_GRANTS: ${ALLOYFLOW_ALLOW_DEMO_GRANTS:-false}
+    volumes:
+      - ./infra/db/03-apply-demo-grants.sh:/scripts/03-apply-demo-grants.sh:ro
+    entrypoint: ["sh", "/scripts/03-apply-demo-grants.sh"]
+    depends_on:
+      db-grants:
+        condition: service_completed_successfully
+    networks:
+      - backend_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  seed:
+    image: alloyflow-api:hardened
+    pull_policy: never
+    profiles: ["seed"]
+    restart: "no"
+    environment:
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.demo}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_USER: ${AF_MIGRATOR_USER:-af_migrator}
+      POSTGRES_PASSWORD: ${AF_MIGRATOR_PASSWORD:?Set AF_MIGRATOR_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      ALLOYFLOW_DEMO_PASSWORD: ${ALLOYFLOW_DEMO_PASSWORD:-}
+    command: ["python", "manage.py", "seed_demo"]
+    depends_on:
+      db-grants:
+        condition: service_completed_successfully
+    networks:
+      - backend_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  api:
+    image: alloyflow-api:hardened
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.demo}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8095,http://127.0.0.1:8095}
+      ALLOYFLOW_PUBLIC_BASE_URL: ${ALLOYFLOW_PUBLIC_BASE_URL:-http://127.0.0.1:8095}
+      POSTGRES_DB: ${POSTGRES_DB:-alloyflow_hardened}
+      POSTGRES_USER: ${AF_RUNTIME_USER:-af_runtime}
+      POSTGRES_PASSWORD: ${AF_RUNTIME_PASSWORD:?Set AF_RUNTIME_PASSWORD}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      ALLOYFLOW_COOKIE_SECURE: ${ALLOYFLOW_COOKIE_SECURE:-false}
+      ALLOYFLOW_SESSION_COOKIE_NAME: ${ALLOYFLOW_SESSION_COOKIE_NAME:-af_hardened_sessionid}
+      ALLOYFLOW_CSRF_COOKIE_NAME: ${ALLOYFLOW_CSRF_COOKIE_NAME:-af_hardened_csrftoken}
+      ALLOYFLOW_DEMO_ENABLED: ${ALLOYFLOW_DEMO_ENABLED:-false}
+      ALLOYFLOW_REGISTRATION_ENABLED: ${ALLOYFLOW_REGISTRATION_ENABLED:-false}
+      ALLOYFLOW_DEMO_MAX_ACTIVE: ${ALLOYFLOW_DEMO_MAX_ACTIVE:-50}
+      ALLOYFLOW_DEMO_IDLE_MINUTES: ${ALLOYFLOW_DEMO_IDLE_MINUTES:-45}
+      ALLOYFLOW_DEMO_ABSOLUTE_MINUTES: ${ALLOYFLOW_DEMO_ABSOLUTE_MINUTES:-180}
+      ALLOYFLOW_LOGIN_RATE_LIMIT: ${ALLOYFLOW_LOGIN_RATE_LIMIT:-10}
+      ALLOYFLOW_LOGIN_RATE_WINDOW_SECONDS: ${ALLOYFLOW_LOGIN_RATE_WINDOW_SECONDS:-300}
+      DJANGO_LOG_LEVEL: ${DJANGO_LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+      db-grants:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - backend_net
+      - gateway_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: alloyflow-web:hardened
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ALLOYFLOW_PORT:-8095}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+    networks:
+      - gateway_net
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  alloyflow_hardened_pgdata:
+
+networks:
+  backend_net:
+    internal: true
+  gateway_net:

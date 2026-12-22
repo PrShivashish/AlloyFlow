@@ -1,0 +1,95 @@
+/* Hallmark · redesign: full · scope: app · theme: AlloyFlow (locked via DESIGN.md) · genre: modern-minimal · job: explore live demo · surface: paper (#F6F6F1) */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut decorative KPI tiles, dark-navy sidebar bloat, duplicate exit buttons, and tracked-caps eyebrows to match the weighbridge and delivery-ticket system */
+/* Hallmark · waive 7b · surface: paper (#F6F6F1) with pure white (#FFFFFF) card surface · DESIGN.md locks #FFFFFF delivery-ticket containers on warm paper */
+
+:root {
+  /* Palette — AlloyFlow locked DESIGN.md system */
+  --af-primary: #106554;
+  --af-primary-hover: #0c5042;
+  --af-primary-soft: #edf6f1;
+  --af-primary-ink: #126454;
+  --af-primary-border: #b8d4c9;
+  --af-on-primary: #ffffff;
+
+  --af-inverse: #132d2a;
+  --af-inverse-plate: #1c3834;
+  --af-inverse-border: #33524c;
+  --af-inverse-rule: #49625d;
+  --af-inverse-ink: #f4f3e9;
+  --af-inverse-muted: #c7dad6;
+
+  --af-copper: #91401e;
+  --af-copper-accent: #af5723;
+  --af-copper-bright: #ff985b;
+  --af-copper-soft: #fff5eb;
+  --af-copper-ink: #88400d;
+  --af-copper-border: #e6c3a4;
+
+  --af-demo-bg: #fbf5ea;
+  --af-demo-border: #d9c29c;
+  --af-demo-ink: #63340c;
+
+  --af-surface: #f6f6f1;
+  --af-surface-subtle: #eceee8;
+  --af-surface-hover: #e5e8e1;
+  --af-surface-card: #ffffff;
+
+  --af-ink: #172925;
+  --af-ink-muted: #475b55;
+  --af-ink-subtle: #52635e;
+
+  --af-outline: #677a73;
+  --af-outline-variant: #d6ddd7;
+  --af-rule-subtle: #e2e6e0;
+
+  --af-error: #a42f2a;
+  --af-error-hover: #872521;
+  --af-error-soft: #fdf2f1;
+  --af-error-border: #e6b8b5;
+
+  --af-info-soft: #eef4f3;
+  --af-info-ink: #274a45;
+  --af-info-border: #c5d6d3;
+
+  --af-focus-light: #9c420e;
+  --af-focus-dark: #ffb58d;
+
+  /* Typography — local system stack (respects font-src 'self' CSP) */
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  /* Spacing scale (DESIGN.md: 4, 8, 12, 16, 24, 32, 48) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii (crisp delivery-ticket geometry) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Elevation — reserved strictly for temporary surfaces */
+  --shadow-overlay: 0 18px 42px -12px rgba(19, 45, 42, 0.28), 0 4px 12px -4px rgba(19, 45, 42, 0.14);
+
+  /* Motion — emil-design-eng custom curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 140ms;
+  --duration-panel: 200ms;
+
+  /* Layering */
+  --z-header: 20;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-skip: 60;
+
+  /* Layout */
+  --container-max: 1360px;
+  --container-public: 1176px;
+}

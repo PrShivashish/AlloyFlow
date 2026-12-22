@@ -1,0 +1,25 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = ["**/migrations/*.py", ".venv", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "DJ"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S105", "S106", "S107", "S311"]
+"apps/identity/management/commands/seed_demo.py" = ["S105", "S106"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+markers = [
+    "concurrency: PostgreSQL multi-connection concurrency tests",
+    "slow: Benchmark or long-running tests",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "migrations"]
+skips = []

@@ -1,0 +1,333 @@
+/* Hallmark · redesign: full · scope: app · theme: AlloyFlow (locked via DESIGN.md) · genre: modern-minimal · job: explore live demo */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · centralizes weighbridge tokens, compositor-only transitions, strict reduced-motion handling, and accessible focus outlines */
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--af-surface);
+    color: var(--af-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--af-surface);
+    color: var(--af-ink);
+    overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--af-focus-light);
+    outline-offset: 2px;
+  }
+
+  .af-on-dark :focus-visible,
+  header.af-inverse-bar :focus-visible {
+    outline: 3px solid var(--af-focus-dark);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .af-panel {
+    background-color: var(--af-surface-card);
+    border: 1px solid var(--af-outline-variant);
+    border-radius: var(--radius-lg);
+  }
+
+  .af-input {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--af-ink);
+    background-color: var(--af-surface-card);
+    border: 1px solid var(--af-outline);
+    border-radius: var(--radius-md);
+    transition: border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .af-input::placeholder {
+    color: var(--af-ink-subtle);
+    opacity: 1;
+  }
+
+  .af-input:disabled {
+    background-color: var(--af-surface-subtle);
+    color: var(--af-ink-muted);
+    cursor: not-allowed;
+  }
+
+  .af-input[aria-invalid='true'] {
+    border-color: var(--af-error);
+    background-color: var(--af-error-soft);
+  }
+
+  .af-label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--af-ink);
+  }
+
+  .af-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--af-on-primary);
+    background-color: var(--af-primary);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .af-btn-primary:hover:not(:disabled) {
+    background-color: var(--af-primary-hover);
+  }
+
+  .af-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .af-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .af-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--af-ink);
+    background-color: var(--af-surface-card);
+    border: 1px solid var(--af-outline);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .af-btn-secondary:hover:not(:disabled) {
+    background-color: var(--af-surface-subtle);
+  }
+
+  .af-btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .af-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .af-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--af-on-primary);
+    background-color: var(--af-error);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .af-btn-danger:hover:not(:disabled) {
+    background-color: var(--af-error-hover);
+  }
+
+  .af-btn-danger:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .af-btn-danger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .af-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--af-ink-muted);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .af-btn-ghost:hover:not(:disabled) {
+    background-color: var(--af-surface-subtle);
+    color: var(--af-ink);
+  }
+
+  .af-btn-ghost:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .af-note-copper {
+    border-left: 3px solid var(--af-copper-accent);
+    background-color: var(--af-copper-soft);
+    color: var(--af-copper-ink);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .af-note-primary {
+    border-left: 3px solid var(--af-primary);
+    background-color: var(--af-primary-soft);
+    color: var(--af-primary-ink);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .af-note-error {
+    border-left: 3px solid var(--af-error);
+    background-color: var(--af-error-soft);
+    color: var(--af-error);
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .af-ledger-track {
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 2px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--af-rule-subtle),
+      var(--af-rule-subtle) 3px,
+      var(--af-surface) 3px,
+      var(--af-surface) 6px
+    );
+  }
+
+  .af-ledger-fill {
+    height: 100%;
+    width: 100%;
+    background-color: var(--af-primary);
+    transform-origin: left center;
+    transition: transform var(--duration-panel) var(--ease-out);
+  }
+
+  .af-ledger-fill-pending {
+    height: 100%;
+    width: 100%;
+    background-color: var(--af-copper-accent);
+    transform-origin: left center;
+    transition: transform var(--duration-panel) var(--ease-out);
+  }
+
+  .af-modal-panel {
+    box-shadow: var(--shadow-overlay);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity var(--duration-panel) var(--ease-out),
+      transform var(--duration-panel) var(--ease-out);
+  }
+
+  @starting-style {
+    .af-modal-panel {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .af-drawer-panel {
+    box-shadow: var(--shadow-overlay);
+    transform: translateX(0);
+    transition: transform var(--duration-panel) var(--ease-out);
+  }
+
+  @starting-style {
+    .af-drawer-panel {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.af-skeleton {
+  background-color: var(--af-surface-subtle);
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .af-interactive-row:hover {
+    background-color: var(--af-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .af-btn-primary:active:not(:disabled),
+  .af-btn-secondary:active:not(:disabled),
+  .af-btn-danger:active:not(:disabled),
+  .af-btn-ghost:active:not(:disabled) {
+    transform: none;
+  }
+}
