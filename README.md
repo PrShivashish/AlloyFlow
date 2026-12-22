@@ -238,4 +238,3 @@ Full walkthrough steps and the `AF-1042` closed fixture notes are in [docs/local
 - **Local source repository only:** this project is not publicly deployed. Before public hosting, add TLS termination, configure real SMTP (or keep `ALLOYFLOW_REGISTRATION_ENABLED=false`), set production hosts/origins/secrets, and perform an independent security review.
 - **Email delivery:** the default local demo uses Django's console email backend. Self-service registration and password recovery emails are not delivered to external inboxes in local demo mode.
 - **Tenant isolation:** enforced in the Django service/queryset layer with plant-scoped unique constraints (PostgreSQL RLS is not enabled).
-- **Testing scope:** browser E2E checks ran on Chromium desktop and mobile viewports; Safari/Firefox, physical touch devices, and full screen-reader audits remain untested.
