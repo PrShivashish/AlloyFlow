@@ -1,7 +1,7 @@
 """Active membership resolution, session version checks, and demo expiry guards."""
 
 from collections.abc import Iterable
-from datetime import timezone as dt_timezone
+from datetime import UTC
 from typing import Any
 
 from django.conf import settings
@@ -226,7 +226,7 @@ def require_role(membership: Membership, allowed_roles: Iterable[str]) -> None:
 
 
 def _fmt_iso_utc(dt: Any) -> str:
-    return dt.astimezone(dt_timezone.utc).isoformat().replace("+00:00", "Z")
+    return dt.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
 def serialize_demo_info(demo_workspace: DemoWorkspace) -> dict[str, Any]:
@@ -323,8 +323,11 @@ def serialize_account_payload(
         if membership is not None
         else (user.get_full_name() or user.first_name or user.get_username()).strip()
     )
+    resolved_id = (
+        membership.id if membership is not None else (account.id if account else user.pk)
+    )
     return {
-        "id": str(membership.id if membership is not None else (account.id if account else user.pk)),
+        "id": str(resolved_id),
         "username": user.get_username(),
         "display_name": display_name,
         "email": account.email if account is not None else None,

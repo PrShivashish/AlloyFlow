@@ -1,4 +1,4 @@
-"""Phase 2.1 targeted regression tests: catalog onboarding, atomic demo reset, AF-1056, readiness."""
+"""Phase 2.1 regression tests: catalog onboarding, atomic demo reset, AF-1056, readiness."""
 
 import re
 import secrets
@@ -140,7 +140,7 @@ class Phase21StabilizationTests(TestCase):
         self.assertEqual(r.status_code, 201)
         ws1_id = r.json()["demo"]["workspace_id"]
 
-        # Force provisioning failure during reset -> transaction rolls back, old workspace stays active
+        # Force provisioning failure during reset -> rollback preserves old workspace
         with patch("apps.demo.services.seed_demo_workspace", side_effect=RuntimeError("boom")):
             r_fail = c.post("/api/v1/demo/reset/", {}, format="json", **auth_headers(c))
         self.assertEqual(r_fail.status_code, 500)

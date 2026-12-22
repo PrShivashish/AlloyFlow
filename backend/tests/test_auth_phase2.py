@@ -41,7 +41,13 @@ class Phase2AuthLifecycleTests(TestCase):
         self.east, self.west = create_two_plant_fixtures()
         self.pw = _synth_pw()
 
-    def _register(self, client, email: str, full_name: str = "Asha Patel", password: str | None = None):
+    def _register(
+        self,
+        client,
+        email: str,
+        full_name: str = "Asha Patel",
+        password: str | None = None,
+    ):
         pw = password or self.pw
         return client.post(
             "/api/v1/auth/register/",

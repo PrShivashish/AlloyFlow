@@ -1,4 +1,4 @@
-"""Phase 2 interactive demo workspace isolation, lifecycle, caps, and cleanup tests (DEMO-01..15)."""
+"""Phase 2 interactive demo isolation, lifecycle, caps, and cleanup tests (DEMO-01..15)."""
 
 from datetime import timedelta
 from decimal import Decimal
@@ -13,7 +13,13 @@ from apps.history.models import AuditEvent
 from apps.identity.models import DemoWorkspace, Membership, Organization
 from apps.purchasing.models import PurchaseOrder
 from apps.receiving.models import Receipt
-from tests.factories import auth_headers, create_two_plant_fixtures, login_client, make_csrf_client, new_key
+from tests.factories import (
+    auth_headers,
+    create_two_plant_fixtures,
+    login_client,
+    make_csrf_client,
+    new_key,
+)
 
 
 @override_settings(
