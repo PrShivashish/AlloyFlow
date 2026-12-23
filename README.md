@@ -1,10 +1,14 @@
 # AlloyFlow
 
-A purchase order can be fully delivered and still be 100 kg short. AlloyFlow tracks what arrived at the weighbridge, what quality assurance accepted, and what the buyer still needs to resolve before closing the order.
+Two trucks deliver 4,600 kg against a 4,500 kg order. Quality assurance rejects 100 kg from the first load and accepts the replacement. The balance is zero. Why is the order still open?
+
+AlloyFlow tracks each weighbridge ticket, the inspection result and the buyer’s decision on any discrepancy. The ledger below shows the moment before the buyer resolves the case.
 
 [![AlloyFlow CI](https://github.com/PrShivashish/AlloyFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/PrShivashish/AlloyFlow/actions/workflows/ci.yml)
 
-[Walkthrough](#walkthrough) · [Architecture](#architecture) · [What keeps the ledger correct](#what-keeps-the-ledger-correct) · [Run locally](#run-locally) · [Tests](#verification)
+**Product case study** · [Jira decisions and acceptance checks](docs/Delivery.md) · [Figma buyer view](https://www.figma.com/design/mJCprgULzva8fX0Qs8BGEf/AlloyFlow-%C2%B7-Who-can-close-AF-1056-?node-id=3-79) · [Notion brief](https://app.notion.com/p/AlloyFlow-Why-100-accepted-can-still-mean-open-43f9803cfc86802faedbd638c0c26c4e)
+
+**Engineering** · [Walkthrough](#walkthrough) · [Architecture](#architecture) · [Ledger rules](#what-keeps-the-ledger-correct) · [Run locally](#run-locally) · [Tests](#verification)
 
 <a href="docs/media/replacement-blocked.png">
   <img src="docs/media/replacement-blocked.png" alt="AlloyFlow reconciliation ledger for purchase order AF-1056 at version 5 showing 4,500.000 kg ordered, 4,600.000 kg received, 4,500.000 kg accepted, 100.000 kg rejected, 0.000 kg outstanding, and 1 open discrepancy case blocking closure." width="100%" />
@@ -14,7 +18,7 @@ A purchase order can be fully delivered and still be 100 kg short. AlloyFlow tra
 
 ---
 
-## The problem: why 100% received doesn't mean done
+## Why a fully accepted order can stay open
 
 In bulk manufacturing procurement, physical receipt, quality acceptance, and commercial closure happen on different teams and different timelines:
 

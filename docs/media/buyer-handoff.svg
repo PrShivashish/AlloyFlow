@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1060" viewBox="0 0 1560 1060">
+<rect x="0" y="0" width="1560" height="1060" rx="0" fill="#f8f7f1"/>
+<g id="Masthead">
+<rect x="0" y="0" width="1560" height="262" rx="0" fill="#132f2b"/>
+<path d="M68 71L86 36H99L81 71ZM89 71L102 46L115 71H103L101 67L99 71Z" fill="#fffdf4"/>
+<text x="129" y="64" font-size="28" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#ffffff">AlloyFlow</text>
+<text x="322" y="62" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#a7e1cb">/   PROCUREMENT     /     BUYER VIEW     /     AF-1056    v5</text>
+<text x="66" y="152" font-size="62" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#ffffff">Why is this order still open?</text>
+<text x="69" y="211" font-size="25" font-family="Inter, Arial, sans-serif" font-weight="450" fill="#d4e5dc">All 4,500 kg have cleared inspection. The buyer still has one case to resolve.</text>
+<g id="Weighbridge">
+<path d="M1114 194H1490 M1130 200H1474 M1152 200v10h26v-10 M1426 200v10h26v-10 M1170 167h245v-8h-11v-38l-20 -25h-45v64h-169z M1349 105h31l14 18h-45z M1348 132h10 M1405 150h-12v-8h12 M1161 96h162l-15 58h-128z M1157 89h171v7h-171z M1184 96l13 56 M1218 96l8 56 M1252 96l2 56 M1287 96l-4 56 M1169 89l45-15 34 4 20-9 50 20" fill="none" stroke="#ecf2df" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="1208" cy="177" r="17" stroke="#ecf2df" stroke-width="2.5" fill="#132f2b"/>
+<circle cx="1208" cy="177" r="7" stroke="#ecf2df" stroke-width="2" fill="#132f2b"/>
+<circle cx="1249" cy="177" r="17" stroke="#ecf2df" stroke-width="2.5" fill="#132f2b"/>
+<circle cx="1249" cy="177" r="7" stroke="#ecf2df" stroke-width="2" fill="#132f2b"/>
+<circle cx="1372" cy="177" r="17" stroke="#ecf2df" stroke-width="2.5" fill="#132f2b"/>
+<circle cx="1372" cy="177" r="7" stroke="#ecf2df" stroke-width="2" fill="#132f2b"/>
+<path d="M1115 182v-63h-10v-26h43v26h-33 M1425 131h35v50 M1433 138h22" fill="none" stroke="#ffaa60" stroke-width="2" stroke-linejoin="round"/>
+<text x="1111" y="112" font-size="16" font-family="Roboto Mono, monospace" font-weight="500" fill="#ffaa60">100</text>
+<rect x="1134" y="219" width="1.6" height="12" rx="0" fill="#7ca99f"/>
+<rect x="1153" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1172" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1191" y="219" width="1.6" height="12" rx="0" fill="#7ca99f"/>
+<rect x="1210" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1229" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1248" y="219" width="1.6" height="12" rx="0" fill="#7ca99f"/>
+<rect x="1267" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1286" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1305" y="219" width="1.6" height="12" rx="0" fill="#7ca99f"/>
+<rect x="1324" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1343" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1362" y="219" width="1.6" height="12" rx="0" fill="#7ca99f"/>
+<rect x="1381" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1400" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1419" y="219" width="1.6" height="12" rx="0" fill="#7ca99f"/>
+<rect x="1438" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+<rect x="1457" y="219" width="1.6" height="6" rx="0" fill="#7ca99f"/>
+</g>
+</g>
+<g id="Ledger">
+<text x="70" y="323" font-size="18" font-family="Roboto Mono, monospace" font-weight="500" fill="#096756">01   /   RECEIPTS</text>
+<text x="69" y="383" font-size="38" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#132f2b">Where the extra 100 kg went</text>
+<text x="70" y="443" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">WEIGHBRIDGE TICKET</text>
+<text x="430" y="443" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">RECEIVED</text>
+<text x="621" y="443" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">ACCEPTED</text>
+<text x="814" y="443" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">REJECTED</text>
+<rect x="70" y="462" width="862" height="1.5" rx="0" fill="#47605b"/>
+<text x="70" y="510" font-size="22" font-family="Roboto Mono, monospace" font-weight="650" fill="#132f2b">TEST-W-01</text>
+<text x="229" y="510" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#47605b">First load</text>
+<text x="430" y="510" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">4,500 kg</text>
+<text x="621" y="510" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#096756">4,400 kg</text>
+<text x="814" y="510" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#9a3913">100 kg</text>
+<rect x="70" y="538" width="862" height="1.5" rx="0" fill="#c9d3ce"/>
+<text x="70" y="586" font-size="22" font-family="Roboto Mono, monospace" font-weight="650" fill="#132f2b">TEST-W-02</text>
+<text x="229" y="586" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#47605b">Replacement</text>
+<text x="430" y="586" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">100 kg</text>
+<text x="621" y="586" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#096756">100 kg</text>
+<text x="814" y="586" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#47605b">0 kg</text>
+<rect x="70" y="614" width="862" height="1.5" rx="0" fill="#47605b"/>
+<text x="70" y="662" font-size="22" font-family="Inter, Arial, sans-serif" font-weight="650" fill="#132f2b">Total</text>
+<text x="229" y="662" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#47605b">2 receipts</text>
+<text x="430" y="662" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#132f2b">4,600 kg</text>
+<text x="621" y="662" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#096756">4,500 kg</text>
+<text x="814" y="662" font-size="23" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#9a3913">100 kg</text>
+<rect x="70" y="690" width="862" height="1.5" rx="0" fill="#c9d3ce"/>
+</g>
+<g id="Mass-balance">
+<text x="70" y="757" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">46 UNITS RECEIVED    /    100 KG EACH</text>
+<rect x="70" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="88.8" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="107.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="126.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="145.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="164" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="182.8" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="201.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="220.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="239.20000000000002" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="258" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="276.8" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="295.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="314.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="333.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="352" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="370.8" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="389.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="408.40000000000003" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="427.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="446" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="464.8" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="483.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="502.40000000000003" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="521.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="540" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="558.8" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="577.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="596.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="615.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="634" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="652.8000000000001" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="671.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="690.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="709.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="728" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="746.8000000000001" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="765.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="784.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="803.2" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="822" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="840.8000000000001" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="859.6" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="878.4" y="786" width="15.6" height="62" rx="1" fill="#096756"/>
+<rect x="897.2" y="786" width="15.6" height="62" rx="1" fill="#9a3913"/>
+<rect x="916" y="786" width="15.6" height="62" rx="1" fill="#63bfa9"/>
+<path d="M898 807l13 -15M898 824l13 -15M898 841l13 -15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M903 779v-30h-49" fill="none" stroke="#9a3913" stroke-width="2" stroke-linejoin="round"/>
+<text x="731" y="755" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="600" fill="#9a3913">Off-grade</text>
+<path d="M923 855v22h-40" fill="none" stroke="#096756" stroke-width="2" stroke-linejoin="round"/>
+<text x="703" y="884" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="650" fill="#096756">TEST-W-02</text>
+<rect x="70" y="878" width="15" height="15" rx="0" fill="#096756"/>
+<text x="96" y="892" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">44 accepted initially</text>
+<rect x="353" y="878" width="15" height="15" rx="0" fill="#9a3913"/>
+<text x="379" y="892" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">1 rejected</text>
+<rect x="537" y="878" width="15" height="15" rx="0" fill="#63bfa9"/>
+<text x="563" y="892" font-size="19" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">1 accepted</text>
+</g>
+<g id="Proposed-buyer-panel">
+<rect x="997" y="309" width="494" height="615" rx="10" fill="#c9d3ce"/>
+<rect x="998.5" y="310.5" width="491" height="612" rx="9" fill="#ffffff"/>
+<text x="1032" y="357" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#096756">02   /   PROPOSED HANDOFF</text>
+<text x="1032" y="418" font-size="35" font-family="Inter, Arial, sans-serif" font-weight="700" fill="#132f2b">0 kg outstanding</text>
+<rect x="1032" y="447" width="423" height="56" rx="4" fill="#fceee1"/>
+<rect x="1032" y="447" width="4" height="56" rx="0" fill="#9a3913"/>
+<path d="M1055 483l11-20 11 20z M1066 470v6 M1066 478v2" fill="none" stroke="#9a3913" stroke-width="2" stroke-linejoin="round"/>
+<text x="1090" y="482" font-size="21" font-family="Inter, Arial, sans-serif" font-weight="650" fill="#9a3913">1 open case blocks closure</text>
+<text x="1032" y="551" font-size="22" font-family="Inter, Arial, sans-serif" font-weight="600" fill="#132f2b">QA accepted the replacement.</text>
+<text x="1032" y="588" font-size="21" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">Check ticket TEST-W-02 and record</text>
+<text x="1032" y="618" font-size="21" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#132f2b">how the rejection was resolved.</text>
+<rect x="1032" y="656" width="423" height="1.5" rx="0" fill="#c9d3ce"/>
+<text x="1032" y="701" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">OWNER</text>
+<text x="1232" y="702" font-size="21" font-family="Inter, Arial, sans-serif" font-weight="600" fill="#132f2b">Issuing buyer</text>
+<text x="1032" y="749" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#47605b">NEXT DELIVERY</text>
+<text x="1232" y="750" font-size="21" font-family="Inter, Arial, sans-serif" font-weight="600" fill="#132f2b">None needed</text>
+<rect x="1032" y="785" width="423" height="64" rx="6" fill="#096756"/>
+<text x="1058" y="825" font-size="22" font-family="Inter, Arial, sans-serif" font-weight="650" fill="#ffffff">Review open case</text>
+<path d="M1394 817h32m-10-10 10 10-10 10" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="1032" y="891" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="500" fill="#47605b">Closing the order is a separate step.</text>
+</g>
+<g id="Footnote">
+<rect x="70" y="974" width="1420" height="1.5" rx="0" fill="#47605b"/>
+<text x="70" y="1021" font-size="17" font-family="Roboto Mono, monospace" font-weight="500" fill="#096756">ALF-4    /    DESIGN PROPOSAL</text>
+<text x="512" y="1021" font-size="20" font-family="Inter, Arial, sans-serif" font-weight="550" fill="#132f2b">The buyer records the outcome. Both receipts stay in the ledger.</text>
+<text x="1303" y="1021" font-size="18" font-family="Inter, Arial, sans-serif" font-weight="550" fill="#47605b">Shivashish Prusty</text>
+</g>
+</svg>
