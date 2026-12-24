@@ -247,3 +247,21 @@ Full walkthrough steps and the `AF-1042` closed fixture notes are in [docs/local
 - **Testing scope:** browser E2E checks ran on Chromium desktop and mobile viewports; Safari/Firefox, physical touch devices, and full screen-reader audits remain untested.
 - **Email delivery:** the default local demo uses Django's console email backend. Self-service registration and password recovery emails are not delivered to external inboxes in local demo mode.
 - **Tenant isolation:** enforced in the Django service/queryset layer with plant-scoped unique constraints (PostgreSQL RLS is not enabled).
+
+---
+
+<!-- project-guide -->
+## Source map
+
+[**Open live project**](https://alloyflow-demo.onrender.com/) · [Browse source](https://github.com/PrShivashish/AlloyFlow/tree/main) · [Commit history](https://github.com/PrShivashish/AlloyFlow/commits/main/)
+
+Open the demo order AF-1056. Compare accepted quantity with the remaining closure conditions, then follow the decision into the ledger rules.
+
+<details>
+<summary><strong>Follow the implementation</strong></summary>
+
+[DESIGN.md](./DESIGN.md) → [backend](./backend) → [frontend](./frontend)
+
+</details>
+
+<!-- /project-guide -->
