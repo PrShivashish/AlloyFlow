@@ -1,5 +1,9 @@
 # AlloyFlow
 
+**[Open the live demo ↗](https://alloyflow-demo.onrender.com/)** · No sign-up required · Isolated sample data
+
+Choose **Explore live demo** and open **AF-1056**. Switch between Stores, QA and Buyer to follow a delivery through inspection and closure. The first visit after inactivity can take about a minute.
+
 Two trucks deliver 4,600 kg against a 4,500 kg order. Quality assurance rejects 100 kg from the first load and accepts the replacement. The balance is zero. Why is the order still open?
 
 AlloyFlow tracks each weighbridge ticket, the inspection result and the buyer’s decision on any discrepancy. The ledger below shows the moment before the buyer resolves the case.
