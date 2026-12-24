@@ -116,7 +116,7 @@ function AppRoutes() {
     }
 
     if (!user && !serviceUnavailable && isAppRoute) {
-      navigate('/login', { replace: true });
+      navigate(import.meta.env.VITE_PUBLIC_DEMO === 'true' ? '/' : '/login', { replace: true });
     }
   }, [legacyRedirect, loading, user, serviceUnavailable, pathname, isAppRoute, navigate]);
 
@@ -137,6 +137,8 @@ function AppRoutes() {
       </div>
     );
   }
+
+  if (import.meta.env.VITE_PUBLIC_DEMO === 'true' && !isAppRoute && pathname !== '/' && pathname !== '/demo') return <PublicLandingPage />;
 
   if (pathname === '/verify-email') {
     return (

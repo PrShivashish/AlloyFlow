@@ -37,7 +37,8 @@ SWITCH_PERSONA_FIELDS = frozenset({"persona"})
 
 
 def _remote_addr(request: Any) -> str:
-    return str(request.META.get("REMOTE_ADDR", "") or "unknown")
+    visitor = getattr(request, "demo_visitor", None)
+    return visitor or str(request.META.get("REMOTE_ADDR", "") or "unknown")
 
 
 def _visitor_hash(remote_addr: str) -> str:
@@ -69,7 +70,7 @@ def _make_demo_member(
     display_name: str,
 ) -> Membership:
     user_model = get_user_model()
-    user = user_model.objects.create(
+    user = user_model(
         username=f"demo.{short_id.lower()}.{role.lower()}",
         email="",
         first_name=display_name,
@@ -78,7 +79,7 @@ def _make_demo_member(
         is_superuser=False,
     )
     user.set_unusable_password()
-    user.save(update_fields=["password"])
+    user.save(force_insert=True)
     UserAccount.objects.create(
         user=user,
         email=None,
