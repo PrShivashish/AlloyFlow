@@ -1,5 +1,9 @@
 # AlloyFlow
 
+**[Open the live demo ↗](https://alloyflow-demo.onrender.com/)** · No sign-up required · Isolated sample data
+
+Choose **Explore live demo** and open **AF-1056**. Switch between Stores, QA and Buyer to follow a delivery through inspection and closure. The first visit after inactivity can take about a minute.
+
 Two trucks deliver 4,600 kg against a 4,500 kg order. Quality assurance rejects 100 kg from the first load and accepts the replacement. The balance is zero. Why is the order still open?
 
 AlloyFlow tracks each weighbridge ticket, the inspection result and the buyer’s decision on any discrepancy. The ledger below shows the moment before the buyer resolves the case.
@@ -239,6 +243,7 @@ Full walkthrough steps and the `AF-1042` closed fixture notes are in [docs/local
 
 ## Current limitations
 
-- **Local source repository only:** this project is not publicly deployed. Before public hosting, add TLS termination, configure real SMTP (or keep `ALLOYFLOW_REGISTRATION_ENABLED=false`), set production hosts/origins/secrets, and perform an independent security review.
+- **Public demo:** Render serves the application over HTTPS with PostgreSQL on Neon. Only use sample data. Private sign-in, registration and password recovery are disabled on the public site.
+- **Testing scope:** browser E2E checks ran on Chromium desktop and mobile viewports; Safari/Firefox, physical touch devices, and full screen-reader audits remain untested.
 - **Email delivery:** the default local demo uses Django's console email backend. Self-service registration and password recovery emails are not delivered to external inboxes in local demo mode.
 - **Tenant isolation:** enforced in the Django service/queryset layer with plant-scoped unique constraints (PostgreSQL RLS is not enabled).

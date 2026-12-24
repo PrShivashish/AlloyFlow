@@ -14,7 +14,7 @@ export function DemoEntryPage() {
   const [requestId, setRequestId] = useState<string | null>(null);
 
   const demoDisabled = features?.demo_enabled === false;
-  const registrationEnabled = features?.registration_enabled !== false;
+  const registrationEnabled = import.meta.env.VITE_PUBLIC_DEMO !== 'true' && features?.registration_enabled !== false;
 
   const handleLaunch = async () => {
     if (starting || demoDisabled) return;
@@ -72,9 +72,9 @@ export function DemoEntryPage() {
               autoFocus={false}
             />
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Link to="/login" className="af-btn-primary flex-1">
+              {import.meta.env.VITE_PUBLIC_DEMO !== 'true' && (<Link to="/login" className="af-btn-primary flex-1">
                 Sign in
-              </Link>
+              </Link>)}
               {registrationEnabled && (
                 <Link to="/signup" className="af-btn-secondary flex-1">
                   Create workspace
@@ -126,11 +126,11 @@ export function DemoEntryPage() {
               )}
             </button>
 
-            <p className="border-t border-af-rule-subtle pt-4 text-center text-xs text-af-muted">
+            {import.meta.env.VITE_PUBLIC_DEMO !== 'true' && (<p className="border-t border-af-rule-subtle pt-4 text-center text-xs text-af-muted">
               Already have an account?{' '}
-              <Link to="/login" className="font-medium text-af-primary-ink hover:underline">
+              {import.meta.env.VITE_PUBLIC_DEMO !== 'true' && (<Link to="/login" className="font-medium text-af-primary-ink hover:underline">
                 Sign in
-              </Link>
+              </Link>)}
               {registrationEnabled && (
                 <>
                   {' · '}
@@ -139,7 +139,7 @@ export function DemoEntryPage() {
                   </Link>
                 </>
               )}
-            </p>
+            </p>)}
           </div>
         )}
       </div>

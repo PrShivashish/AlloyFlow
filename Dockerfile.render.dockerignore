@@ -1,0 +1,16 @@
+**
+!frontend/src/**
+!frontend/*.json
+!frontend/*.js
+!frontend/*.ts
+!frontend/index.html
+!backend/apps/**
+!backend/config/**
+!backend/manage.py
+!backend/requirements.txt
+!deploy/nginx.render.conf
+!deploy/start-render.sh
+**/.env*
+**/__pycache__/
+**/*.pem
+**/*.key

@@ -9,7 +9,7 @@ export function PublicHeader({
   showDemoBadge?: boolean;
 }) {
   const { features } = useSession();
-  const registrationDisabled = features?.registration_enabled === false;
+  const registrationDisabled = import.meta.env.VITE_PUBLIC_DEMO === 'true' || features?.registration_enabled === false;
 
   return (
     <header className="af-inverse-bar border-b border-af-inverse-border bg-af-inverse text-af-inverse-ink">
@@ -26,12 +26,12 @@ export function PublicHeader({
         </div>
 
         <nav aria-label="Public navigation" className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <Link
+          {import.meta.env.VITE_PUBLIC_DEMO !== 'true' && (<Link
             to="/login"
             className="inline-flex min-h-[38px] items-center rounded-control px-3 py-1.5 text-sm font-medium text-af-inverse-ink transition-colors hover:bg-af-inverse-plate"
           >
             Sign in
-          </Link>
+          </Link>)}
           {!registrationDisabled && (
             <Link
               to="/signup"

@@ -117,7 +117,7 @@ export function PublicLandingPage() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const demoDisabled = features?.demo_enabled === false;
-  const registrationEnabled = features?.registration_enabled !== false;
+  const registrationEnabled = import.meta.env.VITE_PUBLIC_DEMO !== 'true' && features?.registration_enabled !== false;
   const checkpoint = REPLAY_CHECKPOINTS[activeIndex];
 
   const handleExploreDemo = async (openPoNumber?: string) => {
@@ -237,9 +237,9 @@ export function PublicLandingPage() {
                     )}
                   </button>
 
-                  <Link to="/login" className="af-btn-secondary min-h-[44px] px-5">
+                  {import.meta.env.VITE_PUBLIC_DEMO !== 'true' && (<Link to="/login" className="af-btn-secondary min-h-[44px] px-5">
                     Sign in
-                  </Link>
+                  </Link>)}
                 </div>
 
                 <p className="text-xs text-af-faint">
@@ -427,9 +427,9 @@ export function PublicLandingPage() {
             <Link to="/demo" className="text-af-muted transition-colors hover:text-af-ink hover:underline">
               Live demo
             </Link>
-            <Link to="/login" className="text-af-muted transition-colors hover:text-af-ink hover:underline">
+            {import.meta.env.VITE_PUBLIC_DEMO !== 'true' && (<Link to="/login" className="text-af-muted transition-colors hover:text-af-ink hover:underline">
               Sign in
-            </Link>
+            </Link>)}
             {registrationEnabled && (
               <Link to="/signup" className="text-af-muted transition-colors hover:text-af-ink hover:underline">
                 Create account

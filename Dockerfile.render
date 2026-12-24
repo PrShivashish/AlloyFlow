@@ -1,0 +1,18 @@
+FROM node:22-alpine AS ui
+WORKDIR /ui
+COPY frontend/package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN VITE_PUBLIC_DEMO=true npm run build
+
+FROM python:3.12-slim
+WORKDIR /app/backend
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
+COPY backend/requirements.txt .
+RUN pip install --timeout 60 --no-cache-dir -r requirements.txt
+RUN apt-get update && apt-get install -y --no-install-recommends nginx ca-certificates tini gettext-base && rm -rf /var/lib/apt/lists/*
+COPY backend/ ./
+COPY deploy/nginx.render.conf deploy/start-render.sh /app/
+COPY --from=ui /ui/dist/ /app/web/
+USER 10001:10001
+ENTRYPOINT ["/usr/bin/tini","-g","--","/bin/bash","/app/start-render.sh"]
